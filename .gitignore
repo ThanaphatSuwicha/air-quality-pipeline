@@ -1,0 +1,7 @@
+.venv/
+air.duckdb
+air.duckdb.wal
+model.joblib
+__pycache__/
+.ipynb_checkpoints/
+.env
