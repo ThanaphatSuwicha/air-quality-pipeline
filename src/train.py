@@ -9,6 +9,7 @@ from ingest import load_hourly
 
 data = make_features(load_hourly()).dropna(subset=FEATURES + ["target"])
 
+# Keep the newest 20% of the period for testing
 cut = data["ts"].quantile(0.8)
 train = data[data["ts"] <= cut - pd.Timedelta(hours=24)].reset_index(drop=True)
 test = data[data["ts"] > cut]
@@ -20,8 +21,7 @@ folds = [
      np.flatnonzero(train["ts"].isin(times[future])))
     for past, future in TimeSeriesSplit(n_splits=4, gap=24).split(times)
 ]
- # Make 4 rounds: train on the past, skip 24 hours, check on later data
- 
+
 grid = GridSearchCV(
     RandomForestRegressor(n_estimators=200, random_state=42),
     param_grid={
