@@ -1,0 +1,11 @@
+requests
+pandas
+duckdb
+pandera[pandas]
+scikit-learn
+joblib
+streamlit
+prefect
+matplotlib
+jupyter
+pytest
