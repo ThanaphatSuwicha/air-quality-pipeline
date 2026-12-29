@@ -3,8 +3,8 @@ import duckdb
 import pandas as pd
 import pandera.pandas as pa
 import requests
-
-DB = "air.duckdb"
+from pathlib import Path
+DB = str(Path(__file__).resolve().parent.parent / "air.duckdb")
 
 CITIES = {
     "Bangkok": (13.75, 100.50),
