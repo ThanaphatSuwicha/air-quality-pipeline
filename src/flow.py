@@ -4,7 +4,7 @@ import transform
 
 @task(retries=3, retry_delay_seconds=60)
 def load():
-    ingest.run(days=3)
+    ingest.run(days=92)
 
 @task
 def build_tables():
@@ -16,5 +16,5 @@ def daily_pipeline():
     build_tables()
 
 if __name__ == "__main__":
-    daily_pipeline.serve(name="daily", cron="0 1 * * *")  # 8:00 am at UTC+7
-    
+    daily_pipeline()  # run now
+    daily_pipeline.serve(name="daily", cron="0 1 * * *")  # then daily
