@@ -1,4 +1,8 @@
 Set-Location $PSScriptRoot
+
+$mutex = New-Object System.Threading.Mutex($false, "AirQualityPipeline")
+if (-not $mutex.WaitOne(0)) { Write-Host "Already running."; exit 0 }
+
 $env:PREFECT_HOME = "$PSScriptRoot\.prefect"
 $env:PREFECT_API_URL = "http://127.0.0.1:4200/api"
 $py = ".venv\Scripts\python.exe"

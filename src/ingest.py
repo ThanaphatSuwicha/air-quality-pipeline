@@ -30,6 +30,13 @@ air_schema = pa.DataFrameSchema(
     unique=["ts"],
 )
 
+weather_schema = pa.DataFrameSchema({
+    "temperature_2m": pa.Column(float, pa.Check.in_range(-10, 55), coerce=True),
+    "relative_humidity_2m": pa.Column(float, pa.Check.in_range(0, 100), coerce=True),
+    "wind_speed_10m": pa.Column(float, pa.Check.ge(0), coerce=True),
+    "precipitation": pa.Column(float, pa.Check.ge(0), coerce=True),
+})
+
 def fetch(url, cols, lat, lon, days):
     params = {"latitude": lat, "longitude": lon, "hourly": ",".join(cols),
               "past_days": days, "forecast_days": 1, "timezone": "UTC"}
@@ -55,8 +62,8 @@ def run(days=3):
         for city, (lat, lon) in CITIES.items():
             for table, (url, cols) in SOURCES.items():
                 df = fetch(url, cols, lat, lon, days)
-                if table == "air_quality":
-                    df = air_schema.validate(df)  # stops the run if a rule fails
+                schema = air_schema if table == "air_quality" else weather_schema
+                df = schema.validate(df)
                 df["city"] = city
                 upsert(con, df, table, cols)
                 print(city, table, len(df))
