@@ -55,7 +55,7 @@ training run; they change as new data arrives.
 - About three months of history, so yearly seasons are not covered.
 - One location per city.
 - The model does not use tomorrow's weather forecast.
-- Retraining is manual: `python src/train.py`.
+- The model retrains when it is more than 7 days old, while the scheduler is running.
 
 ## Tools
 
