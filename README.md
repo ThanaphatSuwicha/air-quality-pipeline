@@ -60,3 +60,7 @@ training run; they change as new data arrives.
 ## Tools
 
 Python, DuckDB, Pandera, scikit-learn, Streamlit, Prefect.
+
+## AI acknowledgement
+
+Claude (Anthropic) was my AI assistant for project design, code, documentation and debugging. I set up, ran and tested the project myself.
